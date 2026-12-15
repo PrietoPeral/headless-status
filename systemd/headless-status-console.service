@@ -1,0 +1,37 @@
+[Unit]
+Description=headless-status console dashboard on tty1
+Documentation=https://github.com/PrietoPeral/headless-status
+After=systemd-user-sessions.service
+# Owns tty1 instead of a login prompt; the installer also disables getty@tty1,
+# since with only one of the two they fight over the screen.
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/headless-status.conf
+Environment=TERM=linux
+# Font and blanking are set here so the whole arrangement reverts with the unit.
+ExecStartPre=-/bin/sh -c '[ -z "$CONSOLE_FONT" ] || exec setfont -C /dev/tty1 "$CONSOLE_FONT"'
+ExecStartPre=-/usr/bin/setterm --blank 0 --powerdown 0
+ExecStart=/usr/local/bin/headless-status-console
+StandardInput=tty
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+Restart=always
+RestartSec=2
+
+# Root only to read RAPL power counters (energy_uj is 0400); nothing is written.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=multi-user.target

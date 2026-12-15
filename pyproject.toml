@@ -1,0 +1,25 @@
+[project]
+name = "headless-status"
+version = "0.1.0"
+description = "Status at a glance for a headless Linux machine: a tty1 console dashboard and a read-only phone page."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+# Runtime: the Python standard library and bash only. The groups below are dev tooling.
+
+[dependency-groups]
+dev = ["pytest", "ruff", "pre-commit"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["web"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]

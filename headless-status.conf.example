@@ -1,0 +1,18 @@
+# /etc/headless-status.conf - read by both views. The installer copies this
+# file there on first install and never overwrites it afterwards.
+
+# systemd units to show, space- or comma-separated; ".service" may be omitted.
+WATCH_UNITS="ssh"
+
+# Heading shown in both views. Empty: the hostname.
+TITLE=""
+
+# Web view. Binds every IPv4 address by default: restrict access with your
+# firewall (see README), or bind one address, e.g. WEB_BIND="192.168.1.10".
+WEB_BIND="0.0.0.0"
+WEB_PORT="8080"
+
+# Console view: seconds between frames, and a console font from
+# /usr/share/consolefonts (empty: leave the font alone).
+INTERVAL="5"
+CONSOLE_FONT="Uni2-TerminusBold32x16"

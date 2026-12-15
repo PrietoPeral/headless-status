@@ -1,0 +1,2 @@
+# LF everywhere: a CRLF in a bash script breaks it ($'\r': command not found).
+* text=auto eol=lf

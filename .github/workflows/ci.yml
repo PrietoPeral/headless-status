@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      # Third-party actions pinned to a commit; a tag can be moved, a commit cannot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the secret scan reads every commit
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dev tools
+        run: uv sync --locked
+
+      - name: Lint, format, shellcheck, file hygiene
+        # The gitleaks hook only scans staged changes; the last step scans history.
+        env:
+          SKIP: gitleaks
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+
+      - name: Tests (web view)
+        run: uv run pytest
+
+      - name: Web view serves on a real Linux system
+        run: |
+          WATCH_UNITS="ssh,no-such-unit" python3 web/status_server.py --port 18080 &
+          for _ in $(seq 20); do curl -fs http://127.0.0.1:18080/healthz && break; sleep 0.5; done
+          curl -fs http://127.0.0.1:18080/api/status | tee status.json
+          python3 -c 'import json; d = json.load(open("status.json")); assert d["memory_total"] > 0 and len(d["services"]) == 2, d'
+
+      - name: Console view draws a frame
+        run: |
+          INTERVAL=1 WATCH_UNITS="ssh no-such-unit" TITLE=ci bash console/dashboard.sh --once | tee frame.txt
+          grep -q '^ci  up ' frame.txt
+          grep -q '^THERMAL' frame.txt
+          grep -q 'no-such-unit' frame.txt
+          grep -q '^POWER   N/A' frame.txt
+          if grep -q $'\e' frame.txt; then echo "escape codes in non-terminal output"; exit 1; fi
+
+      - name: Secret scan, full history (gitleaks)
+        run: |
+          curl -sSfL -o gitleaks.tgz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tgz" | sha256sum -c -
+          tar -xzf gitleaks.tgz gitleaks
+          ./gitleaks git --redact --verbose .

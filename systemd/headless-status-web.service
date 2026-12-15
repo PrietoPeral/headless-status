@@ -1,0 +1,38 @@
+[Unit]
+Description=headless-status web view (read-only status page)
+Documentation=https://github.com/PrietoPeral/headless-status
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/headless-status.conf
+ExecStart=/usr/bin/python3 /usr/local/lib/headless-status/status_server.py
+Restart=on-failure
+RestartSec=2
+
+# Reads /proc and /sys only; it needs no identity, no writes and no devices.
+DynamicUser=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
