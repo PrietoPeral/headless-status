@@ -2,8 +2,7 @@
 
 [![CI](https://github.com/PrietoPeral/headless-status/actions/workflows/ci.yml/badge.svg)](https://github.com/PrietoPeral/headless-status/actions/workflows/ci.yml)
 
-Status at a glance for a headless Linux machine (an old laptop turned server,
-a mini PC in a cupboard) without installing a monitoring stack:
+Status at a glance for a headless Linux machine without installing a monitoring stack:
 
 - **Console view:** a live dashboard on the machine's own screen (tty1) in place
   of a login prompt: temperatures, memory, disk, failed units, chosen services,
