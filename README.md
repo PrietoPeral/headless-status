@@ -8,8 +8,10 @@ a mini PC in a cupboard) without installing a monitoring stack:
 - **Console view:** a live dashboard on the machine's own screen (tty1) in place
   of a login prompt: temperatures, memory, disk, failed units, chosen services,
   CPU power with a sparkline, network, and who is logged in over SSH.
-- **Web view:** a small read-only page for your phone on the home network, with
-  the same numbers.
+- **Web view:** a small read-only page for your phone on the home network: a
+  one-line verdict ("All good", "Needs a look · backup stopped"), then the same
+  rows as the console, with the last 96 seconds of history drawn in the console's
+  four steps.
 
 <img src="docs/web-phone.jpg" alt="The web view on a phone (sample data)" width="300">
 
@@ -54,6 +56,9 @@ read-only console · admin over SSH
   the eighth-height blocks most sparklines use, so the power graph uses the four
   levels those fonts do have. The frame redraws in place without flicker and
   adapts to the font's column count.
+- **One look on two screens.** The web view reuses the console's row labels,
+  segmented bars and stepped history, follows the phone's dark or light mode,
+  and uses only fonts the phone already has.
 - **No lock screen to time out.** The console view replaces the tty1 login
   rather than auto-logging anyone in, so there is no session to lock and nothing
   to type into. tty2–tty6 keep their logins.
