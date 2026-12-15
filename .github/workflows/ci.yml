@@ -46,7 +46,8 @@ jobs:
           INTERVAL=1 WATCH_UNITS="ssh no-such-unit" TITLE=ci bash console/dashboard.sh --once | tee frame.txt
           grep -q '^ci  up ' frame.txt
           grep -q '^THERMAL' frame.txt
-          grep -q 'no-such-unit' frame.txt
+          grep -q '^SERVICE ACTIVE    ssh' frame.txt
+          grep -q 'INACTIVE  no-such-unit' frame.txt
           grep -q '^POWER   N/A' frame.txt
           if grep -q $'\e' frame.txt; then echo "escape codes in non-terminal output"; exit 1; fi
 

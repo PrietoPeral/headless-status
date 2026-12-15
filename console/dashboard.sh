@@ -396,7 +396,7 @@ while :; do
             row "UNITS" "${C_CRIT}FAIL · ${FAILED} failed${NC}  (systemctl --failed)"
         fi
 
-        label="SERVICES"
+        label="SERVICE"
         for i in "${!UNITS[@]}"; do
             state=${UNIT_STATE[$i]:-unknown}
             if [[ $state == active ]]; then colour=$C_OK; else colour=$C_WARN; fi
@@ -418,9 +418,11 @@ while :; do
             row "POWER" "${C_WARN}N/A · RAPL unreadable (not root, or no Intel/AMD RAPL)${NC}"
         fi
 
-        row "CPU" "$(printf '%s%s%s %3d%%  %sload%s %s %s %s  %s%d thr @ %d MHz%s' \
+        freq_text=""
+        (( freq_khz > 0 )) && freq_text=" @ $(( freq_khz / 1000 )) MHz"
+        row "CPU" "$(printf '%s%s%s %3d%%  %sload%s %s %s %s  %s%d thr%s%s' \
             "$(thr "$cpu_pct" 70 90)" "$(bar "$cpu_pct" 20)" "$NC" "$cpu_pct" \
-            "$C_LBL" "$C_VAL" "$l1" "$l5" "$l15" "$C_DIM" "$CPUS" $(( freq_khz / 1000 )) "$NC")"
+            "$C_LBL" "$C_VAL" "$l1" "$l5" "$l15" "$C_DIM" "$CPUS" "$freq_text" "$NC")"
 
         if [[ -n $IFACE ]]; then
             case $link in

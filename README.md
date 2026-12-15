@@ -15,6 +15,33 @@ a mini PC in a cupboard) without installing a monitoring stack:
 
 *The web view on a phone, rendered with sample data by `scripts/preview.py`.*
 
+The console view, as drawn by CI on a GitHub runner (a virtual machine, so no
+temperature sensors or power counters; on real hardware those rows fill in and
+the power row gains a sparkline):
+
+```
+ci  up 0h 0m
+2026-12-15 17:35:28
+────────────────────────────────────────────────────────────────────────────────
+HEALTH
+THERMAL cpu —   hottest core —
+MEM     ██░░░░░░░░░░░░░░░░░░  11%  932.9M / 7.7G   swap 0B
+DISK    /dev/nvme0n1p1 58G/72G (81%)
+UNITS   FAIL · 1 failed  (systemctl --failed)
+SERVICE ACTIVE    ssh
+        INACTIVE  no-such-unit
+
+ACTIVITY
+POWER   N/A · RAPL unreadable (not root, or no Intel/AMD RAPL)
+CPU     ░░░░░░░░░░░░░░░░░░░░   3%  load 0.96 0.26 0.09  2 thr
+NET     eth0 10.1.0.85  100 Gb/s   ↓1K/s ↑8K/s
+
+SESSION
+SSH     none
+
+read-only console · admin over SSH
+```
+
 ## Why this one
 
 - **Nothing to install or patch.** The console view is bash; the web view is a
