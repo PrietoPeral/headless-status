@@ -8,7 +8,7 @@ Status at a glance for a headless Linux machine without installing a monitoring 
   of a login prompt: temperatures, memory, disk, failed units, chosen services,
   CPU power with a sparkline, network, and who is logged in over SSH.
 - **Web view:** a small read-only page for your phone on the home network: a
-  one-line verdict ("All good", "Needs a look · backup stopped"), then the same
+  one-line verdict ("All good", "Needs a look · media-sync stopped"), then the same
   rows as the console, with the last 96 seconds of history drawn in the console's
   four steps.
 
@@ -89,8 +89,8 @@ its login prompt back.
 Edit `/etc/headless-status.conf`, then restart the units:
 
 ```bash
-WATCH_UNITS="ssh pihole-FTL"   # services to show in both views
-TITLE="bench"                  # heading; empty means the hostname
+WATCH_UNITS="nginx docker"     # services to show in both views
+TITLE="homelab"                # heading; empty means the hostname
 WEB_BIND="0.0.0.0"             # or one address, e.g. "192.168.1.10"
 WEB_PORT="8080"
 INTERVAL="5"                   # console: seconds between frames

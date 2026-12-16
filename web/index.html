@@ -14,6 +14,7 @@
   --line:light-dark(#e4dccc,#2f2c28);--edge:light-dark(#d6ccb8,#0e0d0c);
   --ink:light-dark(#1c1a16,#e2ddd4);--muted:light-dark(#6a6458,#9d968b);--dim:light-dark(#8d8676,#736d63);
   --ok:light-dark(#2e6b3a,#a3d266);--warn:light-dark(#a3610b,#efb24a);--bad:light-dark(#b3261e,#ee6650);
+  --bar:light-dark(#efe9dd,#141311);--bar-edge:light-dark(#ddd3c0,#000);--screw:light-dark(#c3b8a3,#55504a);--label:light-dark(#7d7566,#8f887e);
   --radius:6px;--shadow:0 1px 0 #0000000d,0 2px 3px -1px #00000026;
   --head:400 clamp(30px,8vw,40px)/1.05 Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -47,12 +48,13 @@ h1{margin:0;font:var(--head);letter-spacing:-.01em;overflow-wrap:anywhere}
 .svc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 footer{margin-top:18px;color:var(--dim);font-size:13px}
 @media(max-width:360px){.row{grid-template-columns:3.2em minmax(0,1fr) 5.2em;column-gap:8px}}
+.panel::before{content:attr(data-label);display:block;margin:-2px -16px 0;padding:5px 26px;
+  background:radial-gradient(circle at 12px 50%,var(--screw) 0 2.5px,transparent 3px),radial-gradient(circle at calc(100% - 12px) 50%,var(--screw) 0 2.5px,transparent 3px),var(--bar);
+  border-bottom:1px solid var(--bar-edge);border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  font:600 10px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--label)}
 @media(prefers-color-scheme:dark){
   :root{--radius:10px;--shadow:inset 0 1px 0 #ffffff10;--head:700 clamp(30px,8vw,40px)/1.05 var(--sans)}
   h1{letter-spacing:-.02em}
-  .panel::before{content:attr(data-label);display:block;margin:-2px -16px 0;padding:5px 26px;
-    background:radial-gradient(circle at 12px 50%,#55504a 0 2.5px,transparent 3px),radial-gradient(circle at calc(100% - 12px) 50%,#55504a 0 2.5px,transparent 3px),#141311;
-    border-bottom:1px solid #000;border-radius:9px 9px 0 0;font:600 10px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8f887e}
 }
 </style>
 </head>

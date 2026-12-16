@@ -96,9 +96,9 @@ def test_unit_active_direct_and_template(tmp_path):
 
 
 def test_parse_units():
-    assert ss.parse_units(" ssh, pihole-FTL  getty@tty2.service ,") == [
+    assert ss.parse_units(" ssh, nginx  getty@tty2.service ,") == [
         "ssh.service",
-        "pihole-FTL.service",
+        "nginx.service",
         "getty@tty2.service",
     ]
     assert ss.parse_units("") == []
