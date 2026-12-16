@@ -3,31 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1311">
+<meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2724" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="no-referrer">
 <title>Status</title>
 <style>
+/* Light is paper with cards, dark is a graphite faceplate; the dark-only parts sit in the media query below. */
 :root{color-scheme:dark light;
-  --bg:light-dark(#eef2f0,#0b1311);--bg2:light-dark(#f7f9f8,#101b18);
-  --panel:light-dark(#ffffff,#0f1a17);--line:light-dark(#dfe6e2,#1b2a25);
-  --ink:light-dark(#14201b,#e3ece7);--muted:light-dark(#566760,#8a9c94);--dim:light-dark(#7d8d86,#5d6f67);
-  --ok:light-dark(#1d8a52,#55d491);--warn:light-dark(#9a6a06,#e9b451);--bad:light-dark(#c23a2c,#f2705f);
+  --bg:light-dark(#ebe5d8,#2a2724);--panel:light-dark(#fbf8f1,#1d1b19);
+  --line:light-dark(#e4dccc,#2f2c28);--edge:light-dark(#d6ccb8,#0e0d0c);
+  --ink:light-dark(#1c1a16,#e2ddd4);--muted:light-dark(#6a6458,#9d968b);--dim:light-dark(#8d8676,#736d63);
+  --ok:light-dark(#2e6b3a,#a3d266);--warn:light-dark(#a3610b,#efb24a);--bad:light-dark(#b3261e,#ee6650);
+  --radius:6px;--shadow:0 1px 0 #0000000d,0 2px 3px -1px #00000026;
+  --head:400 clamp(30px,8vw,40px)/1.05 Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--mono);
-  background:linear-gradient(var(--bg2),var(--bg) 22rem) no-repeat}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 var(--mono)}
 main{width:min(680px,100%);margin:auto;padding:clamp(20px,5vw,44px) max(16px,4vw) 40px}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-h1{margin:0;font:700 clamp(30px,8vw,40px)/1.05 var(--sans);letter-spacing:-.02em;overflow-wrap:anywhere}
+h1{margin:0;font:var(--head);letter-spacing:-.01em;overflow-wrap:anywhere}
 .fresh{margin:0;color:var(--muted);font-size:13px;white-space:nowrap}
 .fresh i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--dim);vertical-align:1px}
 .fresh.ok i{background:var(--ok)}.fresh.warn i{background:var(--warn)}
 .verdict{margin:10px 0 22px;color:var(--muted);font:17px/1.4 var(--sans)}
 .verdict b{font-weight:650}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px 16px;margin-bottom:14px;
-  box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff08),0 6px 20px light-dark(#0b13110d,#0000004d)}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:2px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
 .row{display:grid;grid-template-columns:3.6em minmax(0,1fr) 5.6em;column-gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .row>b{font-size:13px;font-weight:600;color:var(--dim)}
@@ -45,6 +47,13 @@ h1{margin:0;font:700 clamp(30px,8vw,40px)/1.05 var(--sans);letter-spacing:-.02em
 .svc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 footer{margin-top:18px;color:var(--dim);font-size:13px}
 @media(max-width:360px){.row{grid-template-columns:3.2em minmax(0,1fr) 5.2em;column-gap:8px}}
+@media(prefers-color-scheme:dark){
+  :root{--radius:10px;--shadow:inset 0 1px 0 #ffffff10;--head:700 clamp(30px,8vw,40px)/1.05 var(--sans)}
+  h1{letter-spacing:-.02em}
+  .panel::before{content:attr(data-label);display:block;margin:-2px -16px 0;padding:5px 26px;
+    background:radial-gradient(circle at 12px 50%,#55504a 0 2.5px,transparent 3px),radial-gradient(circle at calc(100% - 12px) 50%,#55504a 0 2.5px,transparent 3px),#141311;
+    border-bottom:1px solid #000;border-radius:9px 9px 0 0;font:600 10px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8f887e}
+}
 </style>
 </head>
 <body>
@@ -55,7 +64,7 @@ footer{margin-top:18px;color:var(--dim);font-size:13px}
   </header>
   <p class="verdict" id="verdict">Waiting for the first reading.</p>
 
-  <section class="panel">
+  <section class="panel" data-label="system">
     <div class="row"><b>CPU</b><span class="viz strip" id="cpuViz"></span><span class="val" id="cpu">—</span></div>
     <div class="row"><b>TEMP</b><span class="viz strip" id="tempViz"></span><span class="val" id="temp">—</span></div>
     <div class="row"><b>MEM</b><span class="viz bar" id="memViz"></span><span class="val" id="mem">—</span><span class="note" id="memNote">&nbsp;</span></div>
@@ -63,7 +72,7 @@ footer{margin-top:18px;color:var(--dim);font-size:13px}
     <div class="row"><b>NET</b><span class="viz strip" id="netViz"></span><span class="val" id="net">—</span><span class="note" id="netNote">&nbsp;</span></div>
   </section>
 
-  <section class="panel" id="svcPanel" hidden></section>
+  <section class="panel" id="svcPanel" data-label="services" hidden></section>
 
   <footer><span id="up">up —</span> · strips show the last 96 s, newest on the right</footer>
 </main>
