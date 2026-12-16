@@ -12,9 +12,9 @@ Status at a glance for a headless Linux machine without installing a monitoring 
   rows as the console, with the last 96 seconds of history drawn in the console's
   four steps.
 
-<img src="docs/web-phone.jpg" alt="The web view on a phone (sample data)" width="300">
+<img src="docs/web-light.jpg" alt="The web view on a phone in light mode (sample data)" width="280">&nbsp;&nbsp;<img src="docs/web-dark.jpg" alt="The web view on a phone in dark mode (sample data)" width="280">
 
-*The web view on a phone, rendered with sample data by `scripts/preview.py`.*
+*The web view on a phone in light and dark mode, following the phone's setting; rendered with sample data by `scripts/preview.py`.*
 
 The console view, as drawn by CI on a GitHub runner (a virtual machine, so no
 temperature sensors or power counters; on real hardware those rows fill in and
